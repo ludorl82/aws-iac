@@ -49,29 +49,23 @@ locals {
 # The NAME inside the immutable form does not survive one, though. The roles
 # trust the PRIVATE repositories only: `aws-iac-private` pins a commit of this
 # public repository, adds the values, and is the one that plans and applies.
-# `aws-iac`, this repository, must never appear below. (cloudflare-iac is
-# still listed under both names until it makes the same move.)
+# Neither `aws-iac`, this repository, nor `cloudflare-iac`, public too, may
+# ever appear below.
 data "aws_iam_policy_document" "gha_trust" {
   for_each = {
     cloudflare_iac_plan = [
-      "repo:ludorl82/cloudflare-iac:pull_request",
       "repo:ludorl82/cloudflare-iac-private:pull_request",
-      "repo:ludorl82@34710674/cloudflare-iac@1312256183:pull_request",
       "repo:ludorl82@34710674/cloudflare-iac-private@1312256183:pull_request",
     ]
     cloudflare_iac_apply = [
-      "repo:ludorl82/cloudflare-iac:ref:refs/heads/master",
       "repo:ludorl82/cloudflare-iac-private:ref:refs/heads/master",
-      "repo:ludorl82@34710674/cloudflare-iac@1312256183:ref:refs/heads/master",
       "repo:ludorl82@34710674/cloudflare-iac-private@1312256183:ref:refs/heads/master",
     ]
     # Same sub as cloudflare's apply — a dispatched run reports the default
     # branch as its ref — but a separate role so the nightly drift check reads
     # the state object without being able to write it. See the drift role below.
     cloudflare_iac_drift = [
-      "repo:ludorl82/cloudflare-iac:ref:refs/heads/master",
       "repo:ludorl82/cloudflare-iac-private:ref:refs/heads/master",
-      "repo:ludorl82@34710674/cloudflare-iac@1312256183:ref:refs/heads/master",
       "repo:ludorl82@34710674/cloudflare-iac-private@1312256183:ref:refs/heads/master",
     ]
     aws_iac_plan = [
