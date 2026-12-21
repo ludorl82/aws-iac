@@ -1,0 +1,16 @@
+# Shape of the private values. Not loaded automatically: the real file is
+# live/private.auto.tfvars in aws-iac-private, laid over this tree before a
+# plan. To try a plan elsewhere: tofu plan -var-file=terraform.tfvars.example
+alert_email          = "alerts@example.com"
+node_key_name        = "example-keypair"
+node_ipv6_address    = "2001:db8:100:10::7"
+home_ipv4            = "192.0.2.1/32"
+home_ipv6            = ["2001:db8:50:a::/64", "2001:db8:50:b::/64"]
+router_backup_prefix = "router"
+vault_backup_prefix  = "vault-user_"
+numeriseur_routes = {
+  "ludo/pdf"   = { accounts = ["ludo"], folder = "documents" }
+  "second/pdf" = { accounts = ["second"], folder = "documents" }
+  "shared/pdf" = { accounts = ["ludo", "second"], folder = "documents" }
+  "photos/jpg" = { accounts = ["ludo", "second"], folder = "photos" }
+}
